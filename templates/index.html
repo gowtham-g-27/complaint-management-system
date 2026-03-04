@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Online Complaint System</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body style="background:#f5f7fb;">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="/">Complaint System</a>
+
+<div class="d-flex gap-4">
+
+<a class="text-white text-decoration-none" href="/">Home</a>
+<a class="text-white text-decoration-none" href="/track">Track Complaint</a>
+<a class="text-white text-decoration-none" href="/login">Admin Login</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="container mt-5">
+
+<div class="row align-items-center">
+
+<div class="col-md-6">
+
+<h2 class="fw-bold mb-3">Online Complaint Registration</h2>
+
+<p class="text-muted">
+Submit complaints and track their resolution easily.
+</p>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="card shadow p-4">
+
+<h4 class="text-center mb-3">Register Complaint</h4>
+
+<form action="/submit" method="POST" enctype="multipart/form-data">
+
+<div class="mb-2">
+<label>Name</label>
+<input type="text" class="form-control" name="name" required>
+</div>
+
+<div class="mb-2">
+<label>Email</label>
+<input type="email" class="form-control" name="email" required>
+</div>
+
+<div class="mb-2">
+<label>Category</label>
+
+<select class="form-select" name="category">
+
+<option>Network</option>
+<option>Electricity</option>
+<option>Water</option>
+<option>Maintenance</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div class="mb-2">
+<label>Priority</label>
+
+<select class="form-select" name="priority">
+
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Urgent</option>
+
+</select>
+
+</div>
+
+<div class="mb-2">
+<label>Upload Image</label>
+<input type="file" class="form-control" name="image">
+</div>
+
+<div class="mb-3">
+<label>Complaint</label>
+<textarea class="form-control" name="complaint" rows="3"></textarea>
+</div>
+
+<button class="btn btn-primary w-100">
+Submit Complaint
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

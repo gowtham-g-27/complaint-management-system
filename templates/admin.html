@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Admin Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body style="background:#f5f7fb;">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="/">Complaint System</a>
+
+<div class="d-flex gap-4">
+
+<a class="text-white text-decoration-none" href="/">Home</a>
+<a class="text-white text-decoration-none" href="/track">Track Complaint</a>
+<a class="text-white text-decoration-none" href="/logout">Logout</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="container mt-5">
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<!-- Analytics Chart -->
+
+<div class="card shadow mb-4">
+
+<div class="card-body text-center">
+
+<h5 class="mb-3">Complaints by Category</h5>
+
+<div style="max-width:500px; margin:auto;">
+
+<canvas id="complaintChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Search -->
+
+<form method="POST" class="mb-4">
+
+<div class="input-group">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="Search complaints">
+
+<button class="btn btn-primary">
+Search
+</button>
+
+</div>
+
+</form>
+
+<table class="table table-striped table-bordered">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Category</th>
+<th>Priority</th>
+<th>Complaint</th>
+<th>Image</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for complaint in complaints %}
+
+<tr>
+
+<td>{{ complaint[0] }}</td>
+<td>{{ complaint[1] }}</td>
+<td>{{ complaint[2] }}</td>
+<td>{{ complaint[3] }}</td>
+
+<td>
+
+{% if complaint[4] == "Low" %}
+<span class="badge bg-success">Low</span>
+
+{% elif complaint[4] == "Medium" %}
+<span class="badge bg-primary">Medium</span>
+
+{% elif complaint[4] == "High" %}
+<span class="badge bg-warning text-dark">High</span>
+
+{% elif complaint[4] == "Urgent" %}
+<span class="badge bg-danger">Urgent</span>
+
+{% endif %}
+
+</td>
+
+<td>{{ complaint[5] }}</td>
+
+<td>
+
+{% if complaint[6] %}
+
+<a href="/static/uploads/{{ complaint[6] }}" target="_blank">
+<img src="/static/uploads/{{ complaint[6] }}" width="60" class="rounded">
+</a>
+
+{% else %}
+
+No Image
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if complaint[7] == "Pending" %}
+<span class="badge bg-warning text-dark">Pending</span>
+
+{% elif complaint[7] == "In Progress" %}
+<span class="badge bg-primary">In Progress</span>
+
+{% elif complaint[7] == "Resolved" %}
+<span class="badge bg-success">Resolved</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a class="btn btn-warning btn-sm"
+href="/update/{{ complaint[0] }}/In Progress">
+Start
+</a>
+
+<a class="btn btn-success btn-sm"
+href="/update/{{ complaint[0] }}/Resolved">
+Resolve
+</a>
+
+<a class="btn btn-danger btn-sm"
+href="/delete/{{ complaint[0] }}"
+onclick="return confirm('Delete this complaint?')">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<script>
+
+const categoryCounts = {
+Network: 0,
+Electricity: 0,
+Water: 0,
+Maintenance: 0,
+Other: 0
+};
+
+{% for complaint in complaints %}
+categoryCounts["{{ complaint[3] }}"]++;
+{% endfor %}
+
+const ctx = document.getElementById('complaintChart');
+
+new Chart(ctx, {
+
+type: 'bar',
+
+data: {
+labels: Object.keys(categoryCounts),
+
+datasets: [{
+label: 'Number of Complaints',
+data: Object.values(categoryCounts),
+borderWidth: 1
+}]
+},
+
+options: {
+responsive: true,
+maintainAspectRatio: true,
+scales: {
+y: {
+beginAtZero: true
+}
+}
+}
+
+});
+
+</script>
+
+</body>
+
+</html>
