@@ -11,7 +11,7 @@
 
 </head>
 
-<body style="background:#f5f7fb;">
+<body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
@@ -20,16 +20,44 @@
 <a class="navbar-brand fw-bold" href="/">Complaint System</a>
 
 <div class="d-flex gap-4">
-
 <a class="text-white text-decoration-none" href="/">Home</a>
 <a class="text-white text-decoration-none" href="/track">Track Complaint</a>
 <a class="text-white text-decoration-none" href="/login">Admin Login</a>
-
 </div>
 
 </div>
 
 </nav>
+
+
+<!-- HERO SECTION -->
+
+<div class="hero-section">
+
+<div class="container text-center">
+
+<h1 class="fw-bold mb-3">
+Online Complaint Management System
+</h1>
+
+<p class="mb-4">
+Submit complaints and track their resolution quickly and easily.
+</p>
+
+<a href="#complaintForm" class="btn btn-light me-2">
+Submit Complaint
+</a>
+
+<a href="/track" class="btn btn-outline-light">
+Track Complaint
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MAIN SECTION -->
 
 <div class="container mt-5">
 
@@ -37,17 +65,29 @@
 
 <div class="col-md-6">
 
-<h2 class="fw-bold mb-3">Online Complaint Registration</h2>
+<h3 class="fw-bold mb-3">
+Report Issues Easily
+</h3>
 
 <p class="text-muted">
-Submit complaints and track their resolution easily.
+Our complaint management system helps users submit issues and track
+their progress efficiently.
 </p>
+
+<ul class="list-group list-group-flush">
+
+<li class="list-group-item">✔ Quick complaint submission</li>
+<li class="list-group-item">✔ Upload issue screenshots</li>
+<li class="list-group-item">✔ Track complaint progress</li>
+<li class="list-group-item">✔ Efficient admin management</li>
+
+</ul>
 
 </div>
 
 <div class="col-md-6">
 
-<div class="card shadow p-4">
+<div class="card shadow-lg p-4 complaint-card" id="complaintForm">
 
 <h4 class="text-center mb-3">Register Complaint</h4>
 
@@ -67,13 +107,11 @@ Submit complaints and track their resolution easily.
 <label>Category</label>
 
 <select class="form-select" name="category">
-
 <option>Network</option>
 <option>Electricity</option>
 <option>Water</option>
 <option>Maintenance</option>
 <option>Other</option>
-
 </select>
 
 </div>
@@ -82,12 +120,10 @@ Submit complaints and track their resolution easily.
 <label>Priority</label>
 
 <select class="form-select" name="priority">
-
 <option>Low</option>
 <option>Medium</option>
 <option>High</option>
 <option>Urgent</option>
-
 </select>
 
 </div>
@@ -115,6 +151,68 @@ Submit Complaint
 </div>
 
 </div>
+
+
+<!-- FEATURES -->
+
+<div class="container mt-5">
+
+<h3 class="text-center mb-4">Key Features</h3>
+
+<div class="row text-center">
+
+<div class="col-md-4">
+
+<div class="card feature-card">
+
+<h5>Easy Submission</h5>
+
+<p class="text-muted">
+Submit complaints quickly with category and priority.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card feature-card">
+
+<h5>Complaint Tracking</h5>
+
+<p class="text-muted">
+Track complaints using the complaint ID anytime.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card feature-card">
+
+<h5>Admin Dashboard</h5>
+
+<p class="text-muted">
+Admins manage and resolve complaints efficiently.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<footer class="text-center mt-5 mb-3 text-muted">
+
+<p>© 2026 Complaint Management System</p>
+
+</footer>
 
 </body>
 

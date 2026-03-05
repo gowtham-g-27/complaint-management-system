@@ -1,29 +1,44 @@
 body{
     background:#f5f7fb;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-.navbar-brand{
-    font-weight:bold;
-}
-
-.card{
-    border-radius:15px;
-}
-
-.card:hover{
-    transform:scale(1.01);
-    transition:0.2s;
-}
-
-table{
-    background:white;
-}
-
-.badge{
-    font-size:14px;
-}
-
-.btn{
+    font-family:Arial, Helvetica, sans-serif;
+    }
+    
+    .hero-section{
+    background:linear-gradient(135deg,#4e73df,#224abe);
+    color:white;
+    padding:70px 0;
+    }
+    
+    .navbar-brand{
+    font-size:20px;
+    }
+    
+    .complaint-card{
+    border-radius:12px;
+    }
+    
+    .feature-card{
+    padding:20px;
+    border-radius:12px;
+    transition:0.3s;
+    border:none;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .feature-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .btn{
     border-radius:8px;
-}
+    }
+    
+    .list-group-item{
+    border:none;
+    background:transparent;
+    }
+    
+    footer{
+    font-size:14px;
+    }

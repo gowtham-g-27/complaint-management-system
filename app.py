@@ -2,20 +2,21 @@ from flask import Flask, render_template, request, redirect, session
 import sqlite3
 import os
 import uuid
-from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.secret_key = "secretkey"
 
+DB_PATH = os.path.join(os.getcwd(), "complaints.db")
+
 
 def get_db_connection():
-    conn = sqlite3.connect("complaints.db")
+    conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
 
 def init_db():
-    conn = sqlite3.connect("complaints.db")
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -208,4 +209,4 @@ def logout():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=9000, debug=True)
+    app.run(host="0.0.0.0", port=8000, debug=True)
